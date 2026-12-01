@@ -257,7 +257,10 @@ cargo run --example hidclient            # INIT + getInfo + PING through hidraw
   later `Started`. Both come from the pre-2.0.1 unit, which was wanted by
   `default.target`. Re-run `make install-user` (or upgrade the `.deb`) so the
   unit is wanted by `graphical-session.target` instead, then
-  `systemctl --user restart pocketkey`.
+  `systemctl --user restart pocketkey`. If the warning persists, look for a
+  leftover link from an older install (`systemctl --user show pocketkey -p
+  WantedBy` must not mention `default.target`; a system-wide one lives at
+  `/etc/systemd/user/default.target.wants/pocketkey.service`).
 - *QR never completes*: both devices need internet access (tunnel server) and
   the PC needs Bluetooth on. Check `bluetoothctl show` for `Powered: yes`.
 - *Phone says "something went wrong" after success*: pocketkey sends a tunnel

@@ -61,6 +61,8 @@ install-user:
 	sed 's|^ExecStart=.*|ExecStart=$(BINDIR)/pocketkey|' packaging/pocketkey.service > $(USER_UNIT_DIR)/pocketkey.service
 	# Units before 2.0.1 were wanted by default.target; drop that link so the
 	# service is only started once the graphical session (and its display) is up.
+	# (The matching system-wide link, /etc/systemd/user/default.target.wants,
+	# from an old .deb needs root; the package's postinst removes it.)
 	rm -f $(USER_UNIT_DIR)/default.target.wants/pocketkey.service
 	systemctl --user daemon-reload
 	systemctl --user enable --now pocketkey.service

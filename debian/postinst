@@ -15,6 +15,11 @@ if [ "$1" = "configure" ]; then
             echo "pocketkey: log out and back in before the user service can start." >&2
         fi
     fi
+    # Versions before 2.0.1 were wanted by default.target, which starts the
+    # daemon before the desktop exports DISPLAY/WAYLAND_DISPLAY (no window)
+    # and never restarts it after a desktop logout. Drop the system-wide
+    # link; the new preset is under graphical-session.target.wants.
+    rm -f /etc/systemd/user/default.target.wants/pocketkey.service
     # Versions before 0.2 granted the whole desktop session access to
     # /dev/uhid through a udev rule. The privileged helper replaces that.
     rm -f /etc/udev/rules.d/60-pocketkey.rules /etc/udev/rules.d/99-pocketkey.rules
