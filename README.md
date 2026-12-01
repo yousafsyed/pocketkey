@@ -104,8 +104,9 @@ with a "permission denied … usermod" message.
 To build the package yourself: `make deb` (needs `debhelper`, `dpkg-dev`,
 `libdbus-1-dev` and a rustup toolchain ≥ 1.88); the result lands in the
 parent directory. Releases are automated: every push to `main` bumps the
-version from the commit messages (`feat:` → minor, `feat!:`/`BREAKING CHANGE`
-→ major, otherwise patch), tags it, and publishes the `.deb` on GitHub.
+version from the commit messages (`feat:` → minor, otherwise patch; the
+major is only changed by hand via `scripts/set-version.sh`), tags it, and
+publishes the `.deb` on GitHub.
 
 On a machine without `libdbus-1-dev`, `cargo build --features vendored-dbus`
 compiles libdbus from source instead.
@@ -248,6 +249,15 @@ cargo run --example hidclient            # INIT + getInfo + PING through hidraw
   helper binary, then restart the user service.
 - *Firefox shows nothing*: confirm Firefox is not the snap (`snap list firefox`
   must be empty) and that `fido2-token -L` lists the device.
+- *Firefox says "touch your security key" but no pocketkey window appears, or
+  the key is gone after the desktop was logged out and back in without a
+  reboot*: `journalctl --user -u pocketkey` shows either
+  `no WAYLAND_DISPLAY/DISPLAY: running without a window` (the service
+  started before the desktop exported its display) or a `Stopped` with no
+  later `Started`. Both come from the pre-2.0.1 unit, which was wanted by
+  `default.target`. Re-run `make install-user` (or upgrade the `.deb`) so the
+  unit is wanted by `graphical-session.target` instead, then
+  `systemctl --user restart pocketkey`.
 - *QR never completes*: both devices need internet access (tunnel server) and
   the PC needs Bluetooth on. Check `bluetoothctl show` for `Powered: yes`.
 - *Phone says "something went wrong" after success*: pocketkey sends a tunnel
