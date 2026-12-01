@@ -1,6 +1,9 @@
 [Unit]
 Description=pocketkey virtual FIDO2 security key (phone hybrid transport proxy)
 Documentation=https://github.com/yousafsyed/pocketkey
+# Start with the graphical session, not with the user manager: the window
+# needs DISPLAY/WAYLAND_DISPLAY, which the desktop exports only once
+# graphical-session.target is up. Stop with it, and come back with it.
 After=graphical-session.target
 PartOf=graphical-session.target
 
@@ -16,4 +19,4 @@ Environment=RUST_LOG=info
 PassEnvironment=DISPLAY WAYLAND_DISPLAY XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target
