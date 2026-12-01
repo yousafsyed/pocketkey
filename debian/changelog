@@ -1,3 +1,9 @@
+pocketkey (2.0.1-1) unstable; urgency=medium
+
+  * Release 2.0.1. Changes: https://github.com/yousafsyed/pocketkey/releases/tag/v2.0.1
+
+ -- github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>  Tue, 01 Dec 2026 10:22:37 +0000
+
 pocketkey (2.0.0-1) unstable; urgency=medium
 
   * Release 2.0.0. Changes: https://github.com/yousafsyed/pocketkey/releases/tag/v2.0.0
